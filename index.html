@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#172023" />
+    <meta name="description" content="拖动眼前的 360° 实景，沿着热点，在四大洲开启一场沉浸式旅行。" />
+    <title>云游世界 · Roam Atlas</title>
+    <link rel="icon" href="/compass.svg" />
+  </head>
+  <body>
+    <main>
+      <canvas aria-label="360° 全景，拖动或按方向键环视，滚轮或加减键缩放"></canvas>
+      <div id="shade"></div>
+      <div id="spots" aria-label="全景热点"></div>
+      <header>
+        <div class="logo">
+          <img src="/compass.svg" width="43" height="43" alt="" />
+          <div>云游世界<small>ROAM ATLAS</small></div>
+        </div>
+        <div class="actions">
+          <button id="explore"><i data-icon="layout-grid"></i>探索目的地</button>
+          <button id="hide" class="glass round" aria-label="隐藏界面" title="隐藏界面 (H)"><i data-icon="eye-off"></i></button>
+          <button id="full" class="glass round" aria-label="进入全屏" title="进入全屏 (F)"><i data-icon="maximize"></i></button>
+        </div>
+      </header>
+      <footer>
+        <div class="location">
+          <div class="address"><i data-icon="map-pin"></i><span id="city"></span></div>
+          <div class="title">
+            <h1></h1>
+            <button id="info" aria-label="景点指南与影像署名" title="景点指南与影像署名 (I)"><i data-icon="info"></i></button>
+          </div>
+          <div id="english" lang="en"></div>
+          <button id="route" class="glass" hidden><i data-icon="footprints"></i><span></span><i data-icon="chevron-right"></i></button>
+        </div>
+        <div id="tools" class="glass" role="group" aria-label="视角控制">
+          <button id="play" aria-pressed="false" title="自动慢游 (P)"><i data-icon="play"></i><span>自动慢游</span></button>
+          <b></b>
+          <button id="out" aria-label="缩小" title="缩小 (-)"><i data-icon="minus"></i></button>
+          <button id="in" aria-label="放大" title="放大 (+)"><i data-icon="plus"></i></button>
+          <b></b>
+          <button id="reset" aria-label="复位" title="复位 (R)"><i data-icon="rotate-ccw"></i></button>
+          <button id="help" aria-label="操作说明" title="操作说明 (?)"><i data-icon="circle-help"></i></button>
+        </div>
+        <button id="next" class="glass">
+          <img alt="" width="70" height="55" />
+          <span><small>下一站</small><strong></strong></span>
+          <i data-icon="arrow-right"></i>
+        </button>
+      </footer>
+      <button id="show" class="glass round" hidden aria-label="显示界面" title="显示界面 (H)"><i data-icon="eye"></i></button>
+      <div id="loading" role="status"><i data-icon="loader-circle"></i><span>正在进入全景</span></div>
+      <div id="failure" role="alert" hidden>
+        <h2>全景加载失败</h2>
+        <p></p>
+        <div>
+          <button id="retry">重新加载</button>
+          <button id="alternative">其他目的地</button>
+          <button id="back" hidden>返回原景</button>
+        </div>
+      </div>
+      <span class="sr" id="announce" aria-live="polite"></span>
+    </main>
+    <dialog id="panel" aria-labelledby="panel-title">
+      <div id="content"></div>
+      <button id="close" class="round" aria-label="关闭" autofocus><i data-icon="x"></i></button>
+    </dialog>
+    <noscript>请开启 JavaScript 以浏览球形全景。</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
